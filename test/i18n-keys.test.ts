@@ -5,11 +5,7 @@ import esMessages from 'messages/es.json'
 import svMessages from 'messages/sv.json'
 
 const collectKeys = (value: unknown, prefix = ''): string[] => {
-  if (
-    value === null ||
-    typeof value !== 'object' ||
-    Array.isArray(value)
-  ) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
     return [prefix]
   }
   return Object.entries(value as Record<string, unknown>).flatMap(([key, v]) =>

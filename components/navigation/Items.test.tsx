@@ -1,22 +1,12 @@
 import { screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-
-const pathnameMock = vi.hoisted(() => vi.fn<() => string>(() => '/'))
-
-vi.mock('i18n/navigation', () => ({
-  usePathname: () => pathnameMock(),
-}))
+import { describe, expect, it } from 'vitest'
 
 import { Items } from 'components/navigation/Items'
 
 import { renderWithProviders } from 'test/helpers'
+import { navigationMock } from 'test/navigation-mock'
 
 describe('Items', () => {
-  beforeEach(() => {
-    pathnameMock.mockReset()
-    pathnameMock.mockReturnValue('/')
-  })
-
   it('renders one link per navigation item', () => {
     renderWithProviders(<Items />)
     expect(screen.getByText('About')).toBeInTheDocument()
@@ -38,14 +28,14 @@ describe('Items', () => {
   })
 
   it('marks the current route as active (underlined)', () => {
-    pathnameMock.mockReturnValue('/skills')
+    navigationMock.pathname.mockReturnValue('/skills')
     renderWithProviders(<Items />)
     const active = screen.getByText('Skills')
     expect(active).toHaveStyle({ textDecoration: 'underline' })
   })
 
   it('does not underline routes that are not the current path', () => {
-    pathnameMock.mockReturnValue('/skills')
+    navigationMock.pathname.mockReturnValue('/skills')
     renderWithProviders(<Items />)
     const inactive = screen.getByText('About')
     expect(inactive).toHaveStyle({ textDecoration: 'none' })

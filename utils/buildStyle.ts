@@ -1,8 +1,5 @@
 import type { CSSProperties } from 'react'
 
-import type { Breakpoint} from 'components/Theme';
-import { breakpointPx } from 'components/Theme'
-
 import type { Size } from 'types/index'
 
 export const px = (value: Size | undefined): string | undefined => {
@@ -220,30 +217,3 @@ export const buildStyle = (props: LayoutStyleInput): CSSProperties => {
 
   return style
 }
-
-export type ResponsiveStyles = Partial<Record<Breakpoint, LayoutStyleInput>>
-
-const camelToKebab = (input: string): string =>
-  input.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
-
-export const buildResponsiveCss = (
-  scopeClass: string,
-  breakpoints?: ResponsiveStyles
-): string => {
-  if (!breakpoints) return ''
-  const keys = Object.keys(breakpoints) as Breakpoint[]
-  return keys
-    .map((bp) => {
-      const styles = buildStyle(breakpoints[bp] ?? {})
-      const body = Object.entries(styles)
-        .map(([k, v]) => `${camelToKebab(k)}: ${v};`)
-        .join(' ')
-      if (body === '') return ''
-      return `@media (min-width: ${breakpointPx[bp]}px) { .${scopeClass} { ${body} } }`
-    })
-    .filter((chunk) => chunk !== '')
-    .join(' ')
-}
-
-export const scopeClassFromId = (id: string): string =>
-  `scope-${id.replace(/[^a-zA-Z0-9_-]/g, '')}`

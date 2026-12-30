@@ -2,16 +2,6 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-const pathnameMock = vi.hoisted(() => vi.fn<() => string>(() => '/'))
-
-vi.mock('i18n/navigation', () => ({
-  usePathname: () => pathnameMock(),
-  useRouter: () => ({
-    replace: vi.fn(),
-    push: vi.fn(),
-  }),
-}))
-
 import { Menu } from 'components/navigation/Menu'
 
 import { renderWithProviders } from 'test/helpers'

@@ -91,6 +91,8 @@ export const LocaleSwitcher = ({
         <ul
           role="listbox"
           aria-label={t('switchLanguageAria')}
+          data-placement={placement}
+          data-align={align}
           className={cn(
             'absolute z-50 min-w-40 overflow-hidden rounded-lg border border-border bg-card p-1 text-fg shadow-lg',
             placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2',
