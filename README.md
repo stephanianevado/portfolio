@@ -1,5 +1,7 @@
 # Stephania Nevado's Portfolio
 
+[![CI][badge-ci]][link-ci] [![Coverage][badge-cov]][link-cov]
+
 ![][badge-ts] ![][badge-react] ![][badge-next] ![][badge-tw] ![][badge-nextintl] ![][badge-vitest]
 
 I could have created this portfolio with some online template or no-code solution — but I didn't want to do that 🤓 Instead, I've used this portfolio as a way to showcase my skills and way of coding.
@@ -59,6 +61,18 @@ The suite is stable across 5 consecutive runs and completes in ~4s locally.
 
 ---
 
+## Continuous Integration 🤖
+
+Every pull request and every push to `master` runs [GitHub Actions](.github/workflows/ci.yml) with three parallel jobs:
+
+- **Typecheck + Lint** — `tsc --noEmit` and ESLint
+- **Test + Coverage** — full Vitest suite, coverage uploaded to [Codecov](https://codecov.io)
+- **Build** — production `next build` with `.next/cache` restored between runs
+
+Superseded runs are auto-cancelled on new pushes (`concurrency: cancel-in-progress`). The Node version is pinned via [`.nvmrc`](.nvmrc) so local, CI, and Vercel stay aligned. Deployment continues to be handled by [Vercel's GitHub integration](https://vercel.com/docs/git/vercel-for-github) — preview per PR, production on merge to `master`.
+
+---
+
 ## Internationalization 🌐
 
 Three locales: **English** (default), **Spanish**, **Swedish**.
@@ -70,11 +84,15 @@ Three locales: **English** (default), **Spanish**, **Swedish**.
 
 ---
 
+[badge-ci]: https://github.com/stephanianevado/portfolio/actions/workflows/ci.yml/badge.svg?branch=master
+[badge-cov]: https://codecov.io/gh/stephanianevado/portfolio/branch/master/graph/badge.svg
 [badge-ts]: https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white
 [badge-react]: https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB
 [badge-next]: https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white
 [badge-tw]: https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white
 [badge-nextintl]: https://img.shields.io/badge/next--intl-4B0082?logo=nextdotjs&logoColor=white
 [badge-vitest]: https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white
+[link-ci]: https://github.com/stephanianevado/portfolio/actions/workflows/ci.yml
+[link-cov]: https://codecov.io/gh/stephanianevado/portfolio
 [npm]: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
 [node]: https://nodejs.org/en/download
