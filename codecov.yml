@@ -17,8 +17,6 @@ comment:
 ignore:
   - '**/*.test.ts'
   - '**/*.test.tsx'
-  - 'components/animations/**'
-  - 'components/icons/**'
   - 'app/**'
   - 'test/**'
   - 'next.config.ts'

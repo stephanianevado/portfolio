@@ -95,4 +95,64 @@ describe('Button', () => {
     await user.click(screen.getByRole('button', { name: 'Go' }))
     expect(onClick).toHaveBeenCalledTimes(1)
   })
+  it('applies the hover background and shadow, then restores them on leave', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(
+      <Button bg="rgb(255, 0, 0)" bgHover="rgb(0, 0, 255)">
+        Hover
+      </Button>
+    )
+    const button = screen.getByRole('button', { name: 'Hover' })
+    expect(button).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
+    await user.hover(button)
+    expect(button).toHaveStyle({ backgroundColor: 'rgb(0, 0, 255)' })
+    expect(button.style.boxShadow).not.toBe('')
+    await user.unhover(button)
+    expect(button).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
+    expect(button.style.boxShadow).toBe('')
+  })
+
+  it('does not apply the hover style when disabled', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(
+      <Button disabled bg="rgb(255, 0, 0)" bgHover="rgb(0, 0, 255)">
+        Disabled
+      </Button>
+    )
+    const button = screen.getByRole('button', { name: 'Disabled' })
+    await user.hover(button)
+    expect(button).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' })
+  })
+
+  it('shows a not-allowed cursor when disabled', () => {
+    renderWithProviders(<Button disabled>Off</Button>)
+    expect(screen.getByRole('button', { name: 'Off' })).toHaveStyle({
+      cursor: 'not-allowed',
+    })
+  })
+
+  it('expands vertical and horizontal padding into a four-sided value', () => {
+    renderWithProviders(
+      <Button paddingVertical={2} paddingHorizontal={3}>
+        Padded
+      </Button>
+    )
+    expect(screen.getByRole('button', { name: 'Padded' })).toHaveStyle({
+      padding: '8px 12px 8px 12px',
+    })
+  })
+
+  it('uses a single padding value when no per-side padding is set', () => {
+    renderWithProviders(<Button padding={5}>Uniform</Button>)
+    expect(screen.getByRole('button', { name: 'Uniform' })).toHaveStyle({
+      padding: '20px',
+    })
+  })
+
+  it('falls back to the default padding when none is provided', () => {
+    renderWithProviders(<Button>Default</Button>)
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveStyle({
+      padding: '16px 24px',
+    })
+  })
 })

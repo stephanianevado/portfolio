@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl'
 
 import { useState } from 'react'
 
-
 import { cn } from 'utils/cn'
 
 import styles from './LightSaber.module.css'

@@ -21,8 +21,6 @@ export default defineConfig({
       exclude: [
         '**/*.d.ts',
         '**/*.test.{ts,tsx}',
-        'components/animations/**',
-        'components/icons/**',
       ],
     },
   },
